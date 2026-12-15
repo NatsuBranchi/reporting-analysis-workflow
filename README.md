@@ -1,28 +1,31 @@
 # Reporting & Analysis Workflow
 
-**From raw support and inventory records to a report you can reproduce and challenge.**
+**A reproducible example of turning raw support and inventory records into a review queue.**
 
-[Read the generated report](sample-report.md) · [Support input](data/support.csv) · [Inventory input](data/buying.csv)
+[Read the generated report](sample-report.md) · [Support input](data/support.csv) · [Inventory input](data/buying.csv) · [Python implementation](report.py)
 
-## What the sample demonstrates
+## What the reviewer can decide
 
-- **Customer operations:** summarize response timing and escalation categories across 12 fictional tickets.
-- **Buying:** identify products with less than 10 days of stock coverage at the illustrative sales rate.
-- **Data QA:** reject duplicate IDs, missing columns, invalid categories, and negative numeric values before generating the report.
+| Input | Signal | Next step for a person |
+| --- | --- | --- |
+| 12 fictional support tickets | Median time to first reply and escalations by category | Inspect the listed categories before deciding what to change. Counts do not tell you why customers escalated. |
+| Fictional sales and stock records | Estimated stock coverage below 10 days | Review the flagged items. A flag never places a purchase order. |
 
-An escalation count helps decide what to inspect; it does not explain why a ticket was escalated. A stock flag starts a review; it does not create a purchase. All inputs are synthetic, and the sample reports no client or business outcomes.
+## What I chose and why
 
-## Run locally
+- **Reject invalid input instead of quietly dropping rows.** A duplicated ticket can distort the reported count; the workflow stops rather than publishing a plausible but wrong figure.
+- **Keep calculations deterministic.** The same inputs produce the same Markdown output. A language model does not calculate the numbers or authorize decisions.
+- **Make results inspectable.** The inputs, script and generated report are all here. The data are synthetic; no client outcomes, forecast accuracy, or savings are claimed.
 
-Requires Python 3 only. No installation, accounts, API credentials or network.
+## Verify locally
+
+Python 3 only. No packages, credentials or network.
 
 ```sh
 python -B report.py
 python -B -m unittest discover -s tests -v
 ```
 
-To see a rejected run, copy the `data` folder, duplicate one ticket row in that copy, and call `report()` with the copied folder from Python. The test suite reproduces this case without changing any source file.
+The three regression checks cover the generated output matching the committed report, rejecting a duplicate ticket, and rejecting a negative inventory value. The script also checks for required columns, missing IDs and unsupported categories.
 
-## Source and limits
-
-The prior project included customer-care and buying analysis, a filterable buying workbook, and a review of AI-generated replies. This repository is a small standalone reconstruction using fictional data and deterministic checks, not a copy of that workbook or an AI forecast.
+**Scope:** standalone reconstruction of the reporting and data-validation decisions from a broader operations project. It is not the original workbook or a production integration.
