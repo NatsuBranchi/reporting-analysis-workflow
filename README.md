@@ -28,4 +28,6 @@ python -B -m unittest discover -s tests -v
 
 The three regression checks cover the generated output matching the committed report, rejecting a duplicate ticket, and rejecting a negative inventory value. The script also checks for required columns, missing IDs and unsupported categories.
 
+**Known edge case:** a product with zero recorded sales is not flagged by the coverage rule, because estimating days of cover would require dividing by zero. A production report should list those items separately as missing or zero demand, not silently treat them as safe.
+
 **Scope:** standalone reconstruction of the reporting and data-validation decisions from a broader operations project. It is not the original workbook or a production integration.
