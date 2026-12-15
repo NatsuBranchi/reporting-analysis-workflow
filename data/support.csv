@@ -1,0 +1,13 @@
+ticket_id,category,channel,first_reply_min,status
+T001,booking,web,4,resolved
+T002,cancellation,chat,24,escalated
+T003,faq,web,3,resolved
+T004,booking,chat,7,resolved
+T005,billing,email,32,escalated
+T006,faq,chat,5,resolved
+T007,cancellation,email,18,resolved
+T008,booking,web,11,resolved
+T009,billing,email,28,escalated
+T010,faq,web,6,resolved
+T011,booking,chat,10,resolved
+T012,cancellation,chat,22,escalated
