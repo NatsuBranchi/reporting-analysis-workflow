@@ -32,3 +32,4 @@ The [regression tests](tests/test_report.py) cover the generated output matching
 - **Keep calculations deterministic.** The same inputs produce the same Markdown output. A language model does not calculate the numbers or authorize decisions.
 - **Make results inspectable.** The inputs, script and generated report are all here. The data are synthetic; no client outcomes, forecast accuracy, or savings are claimed.
 
+Code and synthetic data: [MIT](LICENSE).
